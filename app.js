@@ -25,14 +25,18 @@
       return (quadros[i] = img);
     };
 
-    // Carrega em passadas (1 a cada 8, depois 1 a cada 4…) para cobrir o filme inteiro cedo
+    // O primeiro quadro vem já (está pré-carregado no HTML). O resto só começa quando a página
+    // terminou de carregar, para não disputar banda com o que aparece primeiro.
     carregar(0);
     if (!reduzir) {
+      // Passadas (1 a cada 8, depois 1 a cada 4…) para cobrir o filme inteiro cedo
       const fila = [];
       for (const passo of [8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!fila.includes(i)) fila.push(i);
       let k = 0;
       const lote = () => { for (let n = 0; n < 6 && k < fila.length; n++) carregar(fila[k++]); if (k < fila.length) setTimeout(lote, 40); };
-      lote();
+      const iniciar = () => (window.requestIdleCallback ? requestIdleCallback(lote, { timeout: 2500 }) : setTimeout(lote, 800));
+      if (document.readyState === "complete") iniciar();
+      else addEventListener("load", iniciar, { once: true });
     }
 
     const pronto = (i) => quadros[i] && quadros[i].complete && quadros[i].naturalWidth;
@@ -87,7 +91,7 @@
     };
 
     addEventListener("resize", ajustar);
-    ajustar();
+    requestAnimationFrame(ajustar); // depois do primeiro layout, sem forçar reflow na partida
     if (reduzir) atualizarMomentos(0);
     else requestAnimationFrame(quadro);
   }

@@ -451,3 +451,24 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .pedir { border: 1.5px solid var(--acento); color: var(--texto); }
 .pedir:hover { background: var(--acento); color: #fff; }
 .drinks-palco { width: 100%; }
+
+/* ── Fotos reais ────────────────────────────────────────────────────────── */
+.secao--pratos { min-height: 0; padding-block: 10vh; }
+.pratos { width: 100%; max-width: 1080px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.pratos figure { margin: 0; }
+.arte-prato { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.pratos figcaption { margin-top: 10px; font-size: 14px; letter-spacing: .04em; text-align: center; color: var(--texto-suave); }
+@media (max-width: 700px) { .pratos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+.arte--fachada { object-position: 30% 50%; }
+/* No celular, pizza e fachada aparecem inteiras acima do texto */
+@media (max-width: 860px) {
+  #cardapio { padding-top: min(108vw, 580px); }
+  #cardapio .arte--pizza { height: min(105vw, 560px); object-position: 50% 50%; }
+  #quem-somos { padding-top: min(108vw, 580px); }
+  #quem-somos .arte--fachada { top: 0; bottom: auto; height: min(105vw, 560px); opacity: 1; object-position: 30% 50%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent); }
+}

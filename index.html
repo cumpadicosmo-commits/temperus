@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temperus Churrascaria e Pizzaria · Palmas-TO</title>
+  <meta name="description" content="Churrascaria e pizzaria na Av. JK, 103 Norte, em Palmas. Buffet no almoço, à la carte e pizza no jantar, eventos, brinquedoteca e delivery.">
+  <meta property="og:title" content="Temperus Churrascaria e Pizzaria">
+  <meta property="og:description" content="Buffet no almoço, à la carte e pizza no jantar. Av. JK, 103 Norte, Palmas-TO.">
+  <meta property="og:image" content="https://cumpadicosmo-commits.github.io/temperus/assets/frames/desktop/f_v3_0149.webp">
+  <meta name="theme-color" content="#0f0b09">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" media="(min-width: 761px)" href="assets/frames/desktop/f_v3_0001.webp">
+  <link rel="preload" as="image" media="(max-width: 760px)" href="assets/frames/mobile/f_v3_0001.webp">
+  <link rel="stylesheet" href="estilo.css?v=13">
+</head>
+<body>
+
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="Temperus Churrascaria e Pizzaria">
+    <img src="assets/logo.png" alt="Temperus" class="marca-logo">
+  </a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#drinks">Drinks</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#eventos">Eventos</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#kids">Kids</a>
+    <a href="#quem-somos">Quem somos</a>
+    <a href="#onde">Onde estamos</a>
+    <a href="#contato" class="menu-cta">Reservar</a>
+  </nav>
+</header>
+
+<main>
+
+  <section id="inicio" class="cine" style="--altura: 460vh">
+    <div class="cine-palco">
+      <canvas class="cine-canvas" aria-hidden="true"></canvas>
+      <div class="cine-vinheta"></div>
+
+      <div class="momento" data-de="0" data-ate="0.24">
+        <div class="painel painel--vidro">
+          <h1 class="titulo-abertura">A arte do fogo<br><em>e do tempero.</em></h1>
+        </div>
+      </div>
+      <div class="momento momento--direita" data-de="0.34" data-ate="0.68">
+        <div class="painel painel--vidro">
+          <p class="destaque">Cada corte no seu ponto,<br><em>servido sem pressa.</em></p>
+        </div>
+      </div>
+      <div class="momento momento--centro" data-de="0.85" data-ate="1">
+        <div class="painel painel--vidro">
+          <p class="destaque">Sua mesa<br><em>está à espera.</em></p>
+          <a class="botao" href="https://wa.me/556330132299?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Temperus%20e%20gostaria%20de%20fazer%20uma%20reserva." target="_blank" rel="noopener">Reservar mesa</a>
+        </div>
+      </div>
+
+      <div class="cine-dica" aria-hidden="true"><span></span>role</div>
+    </div>
+  </section>
+
+  <section id="drinks" class="secao secao--larga">
+    <div class="painel painel--cabecalho revelar">
+      <h2>Menu de drinks</h2>
+    </div>
+    <div class="drinks revelar">
+      <div class="painel drinks-lista">
+        <ul>
+          <li><button type="button" data-drink="0" data-nome="Temperus Hot" data-desc="O drink da casa, com pimenta." aria-pressed="true">Temperus Hot</button></li>
+          <li><button type="button" data-drink="1" data-nome="Gin Tônica" data-desc="Gin, água tônica, gelo e botânicos." aria-pressed="false">Gin Tônica</button></li>
+          <li><button type="button" data-drink="2" data-nome="Aperol Spritz" data-desc="Aperol, espumante, água com gás e laranja." aria-pressed="false">Aperol Spritz</button></li>
+          <li><button type="button" data-drink="3" data-nome="Margarita" data-desc="Tequila, licor de laranja, limão e borda de sal." aria-pressed="false">Margarita</button></li>
+          <li><button type="button" data-drink="4" data-nome="Mojito" data-desc="Rum, hortelã, limão, açúcar e água com gás." aria-pressed="false">Mojito</button></li>
+          <li><button type="button" data-drink="5" data-nome="Piña Colada" data-desc="Rum, abacaxi e leite de coco, batidos com gelo." aria-pressed="false">Piña Colada</button></li>
+          <li><button type="button" data-drink="6" data-nome="Caipiroska de Morango" data-desc="Vodca, morango amassado, açúcar e gelo." aria-pressed="false">Caipiroska de Morango</button></li>
+          <li><button type="button" data-drink="7" data-nome="Espresso Martini" data-desc="Vodca, café espresso e licor de café." aria-pressed="false">Espresso Martini</button></li>
+          <li><button type="button" data-drink="8" data-nome="Sangria" data-desc="Vinho tinto, frutas picadas e gelo." aria-pressed="false">Sangria</button></li>
+          <li><button type="button" data-drink="9" data-nome="Soda Italiana" data-desc="Água com gás, xarope de maçã verde e gelo. Sem álcool." aria-pressed="false">Soda Italiana</button></li>
+        </ul>
+      </div>
+      <div class="drinks-vitrine">
+        <div class="drinks-palco">
+          <img class="arte-drink ativo" src="assets/img/drinks/temperus-hot.webp" alt="Temperus Hot" loading="lazy">
+          <img class="arte-drink" src="assets/img/drinks/gin-tonica.webp" alt="Gin Tônica" loading="lazy">
+          <img class="arte-drink" src="assets/img/drinks/aperol-spritz.webp" alt="Aperol Spritz" loading="lazy">
+          <img class="arte-drink" src="assets/img/drinks/margarita.webp" alt="Margarita" loading="lazy">
+          <img class="arte-drink" src="assets/img/drinks/mojito.webp" alt="Mojito" loading="lazy">
+          <img class="arte-drink" src="assets/img/drinks/pina-colada.webp" alt="Piña Colada" loading="lazy">
+          <img class="arte-drink" src="assets/img/drinks/caipiroska.webp" alt="Caipiroska de Morango" loading="lazy">
+          <img class="arte-drink" src="assets/img/drinks/espresso-martini.webp" alt="Espresso Martini" loading="lazy">
+          <img class="arte-drink" src="assets/img/drinks/sangria.webp" alt="Sangria" loading="lazy">
+          <img class="arte-drink" src="assets/img/drinks/soda-italiana.webp" alt="Soda Italiana" loading="lazy">
+        </div>
+        <div class="painel drinks-legenda" aria-live="polite">
+          <h3>Temperus Hot</h3>
+          <p>O drink da casa, com pimenta.</p>
+          <a class="pedir" href="https://wa.me/556330132299?text=Ol%C3%A1!%20Vi%20no%20site%20e%20quero%20o%20drink%20Temperus%20Hot." target="_blank" rel="noopener">Pedir esse drink</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cardapio" class="secao">
+    <img class="arte arte--esquerda arte--pizza" src="assets/img/pizza.webp" alt="Pizza da Temperus servida na mesa" loading="lazy">
+    <div class="secao-grade secao-grade--direita">
+      <div class="painel revelar">
+        <h2>Almoço, jantar, pizza e chopp</h2>
+        <ul class="lista">
+          <li><strong>Almoço</strong><span>Buffet com saladas variadas e carnes.</span></li>
+          <li><strong>Jantar</strong><span>Pratos à la carte.</span></li>
+          <li><strong>Pizzas</strong><span>A de calabresa é das mais elogiadas por quem vai.</span></li>
+          <li><strong>Para beber</strong><span>Chopp, coquetéis e o Temperus Hot, drink da casa com pimenta.</span></li>
+          <li><strong>Em casa</strong><span>Delivery e retirada pelo <a href="tel:+556330132299">(63) 3013-2299</a>.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="eventos" class="secao">
+    <img class="arte arte--direita" src="assets/img/eventos.webp" alt="" loading="lazy">
+    <div class="secao-grade">
+      <div class="painel revelar">
+        <h2>Eventos e mesa posta</h2>
+        <p>Aniversário, confraternização ou jantar em grupo: montamos a mesa para a sua comemoração. Conte a data e quantas pessoas vão.</p>
+        <a class="botao" data-acao="evento" href="https://wa.me/556330132299" target="_blank" rel="noopener">Pedir orçamento</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" class="secao secao--larga">
+    <div class="painel painel--cabecalho revelar">
+      <h2>Mesas que já foram reservadas</h2>
+      <p>Comemorações montadas na casa, publicadas no <a href="https://www.instagram.com/temperusjk/" target="_blank" rel="noopener">@temperusjk</a>.</p>
+    </div>
+    <div class="insta revelar">
+      <article class="post" data-codigo="Dgh3HVZRz9X">
+        <a class="post-perfil" href="https://www.instagram.com/temperusjk/" target="_blank" rel="noopener"><img src="assets/logo.png" alt="">@temperusjk</a>
+        <div class="post-tela">
+          <iframe title="Publicação 1 da Temperus no Instagram: mesa reservada" src="https://www.instagram.com/reel/Dgh3HVZRz9X/embed/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+        </div>
+      </article>
+      <article class="post" data-codigo="DgLvx4DxupN">
+        <a class="post-perfil" href="https://www.instagram.com/temperusjk/" target="_blank" rel="noopener"><img src="assets/logo.png" alt="">@temperusjk</a>
+        <div class="post-tela">
+          <iframe title="Publicação 2 da Temperus no Instagram: mesa reservada" src="https://www.instagram.com/reel/DgLvx4DxupN/embed/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+        </div>
+      </article>
+      <article class="post" data-codigo="DgGgsRhpSPr">
+        <a class="post-perfil" href="https://www.instagram.com/temperusjk/" target="_blank" rel="noopener"><img src="assets/logo.png" alt="">@temperusjk</a>
+        <div class="post-tela">
+          <iframe title="Publicação 3 da Temperus no Instagram: mesa reservada" src="https://www.instagram.com/reel/DgGgsRhpSPr/embed/" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+        </div>
+      </article>
+    </div>
+    <a class="botao" data-acao="reservar" href="https://wa.me/556330132299?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Temperus%20e%20gostaria%20de%20fazer%20uma%20reserva." target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
+  </section>
+
+  <section id="kids" class="secao">
+    <img class="arte arte--esquerda" src="assets/img/kids.webp" alt="" loading="lazy">
+    <div class="secao-grade secao-grade--direita">
+      <div class="painel revelar">
+        <h2>Brinquedoteca e Mini Chef</h2>
+        <p>Os pequenos também têm programa: brinquedoteca para gastar energia e o Mini Chef. Os adultos terminam o jantar sem pressa.</p>
+        <p>Pergunte os dias e horários na hora de reservar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="secao secao--contato">
+    <img class="arte arte--fundo arte--suave" src="assets/img/contato.webp" alt="" loading="lazy">
+    <div class="painel painel--form revelar">
+      <h2>Guarde sua mesa</h2>
+      <p>Reservas, eventos e delivery. Fale com a gente.</p>
+      <div class="acoes">
+        <a class="botao" data-acao="reservar" href="https://wa.me/556330132299?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Temperus%20e%20gostaria%20de%20fazer%20uma%20reserva." target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
+        <a class="botao botao--linha" href="tel:+556330132299">Ligar</a>
+        <a class="botao botao--linha" href="https://www.instagram.com/temperusjk/" target="_blank" rel="noopener">@temperusjk</a>
+      </div>
+      <form class="form" novalidate hidden>
+        <div class="campo">
+          <label for="f-nome">Nome</label>
+          <input id="f-nome" name="nome" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="campo">
+          <label for="f-tel">WhatsApp</label>
+          <input id="f-tel" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <div class="campo campo--inteiro">
+          <label for="f-msg">Como podemos ajudar?</label>
+          <textarea id="f-msg" name="mensagem" rows="4"></textarea>
+        </div>
+        <input type="text" name="_honey" class="pote" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="botao campo--inteiro">Enviar</button>
+        <p class="form-status campo--inteiro" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="quem-somos" class="secao">
+    <img class="arte arte--direita" src="assets/img/casa.webp" alt="" loading="lazy">
+    <div class="secao-grade">
+      <div class="painel revelar">
+        <h2>Quem somos</h2>
+        <p>A Temperus é uma churrascaria e pizzaria na Av. JK, na 103 Norte, em Palmas. Ao meio-dia tem buffet com saladas variadas e carnes. À noite, pratos à la carte e pizza.</p>
+        <p>O tempero vai no nome, no letreiro, com a pimenta e a folha verde, e até no copo, no Temperus Hot, o drink da casa.</p>
+        <p>É também onde muita gente escolhe comemorar: mesa posta para aniversários e encontros, brinquedoteca e Mini Chef para as crianças. O salão é climatizado, tem estacionamento gratuito e acessibilidade, e a casa não fecha em feriados.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="avaliacoes" class="secao secao--larga secao--avaliacoes">
+    <div class="painel painel--cabecalho avaliacoes-topo revelar">
+      <h2>A experiência de quem nos visita</h2>
+      <div class="placar">
+        <strong>4,5</strong>
+        <span><span class="estrelas" role="img" aria-label="4,5 de 5 estrelas">★★★★★</span><br>589 avaliações</span>
+      </div>
+    </div>
+    <ul class="elogios revelar">
+      <li><h3>Comida</h3><p>Saborosa e variada. As pizzas e as saladas frescas aparecem entre os elogios.</p></li>
+      <li><h3>Atendimento</h3><p>Equipe atenciosa e prestativa é um ponto que se repete.</p></li>
+      <li><h3>Ambiente</h3><p>Agradável, bem cuidado e climatizado, bom para ir com a família.</p></li>
+    </ul>
+    <div class="comentarios" hidden></div>
+    <a class="avaliar" href="https://search.google.com/local/writereview?placeid=ChIJ1fGC7WnLJJMRCj49d3FsMhc" target="_blank" rel="noopener"><span aria-hidden="true">★</span> Avaliar no Google</a>
+  </section>
+
+</main>
+
+<footer class="rodape" id="onde">
+  <div class="rodape-grade">
+    <div class="rodape-marca">
+      <img src="assets/logo.png" alt="Temperus" class="rodape-logo">
+      <p><a href="https://www.instagram.com/temperusjk/" target="_blank" rel="noopener">@temperusjk</a><br><a href="tel:+556330132299">(63) 3013-2299</a></p>
+    </div>
+    <div>
+      <h3>Endereço</h3>
+      <p>103 Norte, Av. Juscelino Kubitschek, 167, Sala 4<br>Plano Diretor Norte, Palmas-TO</p>
+      <p>Estacionamento gratuito e acessibilidade.</p>
+      <p><a href="https://maps.app.goo.gl/C3vmXR4Zvfc6vmqj8" target="_blank" rel="noopener">Traçar rota</a></p>
+    </div>
+    <div>
+      <h3>Horários</h3>
+      <p>Segunda a sábado<br>11h às 14h30</p>
+      <p>Terça a domingo<br>17h à meia-noite</p>
+      <p>Aberto em feriados.</p>
+    </div>
+    <div class="rodape-mapa">
+      <iframe title="Mapa da Temperus" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=-10.1842484,-48.3408864&amp;z=16&amp;hl=pt-BR&amp;output=embed"></iframe>
+    </div>
+  </div>
+  <p class="rodape-fim">© <span data-ano></span> Temperus. Algumas imagens são ilustrativas.</p>
+</footer>
+
+<a class="whats" href="https://wa.me/556330132299?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Temperus%20e%20gostaria%20de%20fazer%20uma%20reserva." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg class="i-zap" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+  <svg class="i-fone" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>
+</a>
+
+<script src="config.js?v=11"></script>
+<script src="app.js?v=9"></script>
+</body>
+</html>

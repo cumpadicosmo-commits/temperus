@@ -19,7 +19,7 @@ window.SITE = {
   // Com o arquivo, o play toca no próprio site e o clique no vídeo abre a publicação.
   publicacoes: {
     Dgh3HVZRz9X: { video: "" }, // mesa com flores vermelhas
-    DgLvx4DxupN: { video: "" }, // mesa rosa e amarela
+    DgLLozeMFE9: { video: "" }, // mesa com flores escuras e rosas
     DgGgsRhpSPr: { video: "" }, // mesa com flores coloridas
   },
 
@@ -28,8 +28,8 @@ window.SITE = {
   avaliacoes: [],
 
   frames: {
-    total: 149,
-    desktop: "assets/frames/desktop/f_v3_{n}.webp",
-    mobile: "assets/frames/mobile/f_v3_{n}.webp",
+    total: 190,
+    desktop: "assets/frames/desktop/f_v5_{n}.webp",
+    mobile: "assets/frames/mobile/f_v5_{n}.webp",
   },
 };

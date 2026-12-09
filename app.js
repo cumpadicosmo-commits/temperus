@@ -107,6 +107,39 @@
     mover();
   }
 
+  /* ── Menu do celular: tela cheia ──────────────────────────────────────── */
+  const mc = document.getElementById("menu-celular");
+  const abrirMc = document.querySelector(".topo .menu-botao");
+  if (mc && abrirMc) {
+    const mudar = (abrir) => {
+      mc.classList.toggle("aberto", abrir);
+      mc.setAttribute("aria-hidden", String(!abrir));
+      abrirMc.setAttribute("aria-expanded", String(abrir));
+      document.documentElement.classList.toggle("menu-aberto", abrir);
+      if (abrir) mc.querySelector(".menu-botao--fechar").focus(); else abrirMc.focus({ preventScroll: true });
+    };
+    abrirMc.addEventListener("click", () => mudar(true));
+    mc.querySelector(".menu-botao--fechar").addEventListener("click", () => mudar(false));
+    mc.querySelectorAll("[data-fechar]").forEach((l) => l.addEventListener("click", () => mudar(false)));
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && mc.classList.contains("aberto")) mudar(false); });
+    matchMedia("(min-width: 941px)").addEventListener("change", (e) => { if (e.matches && mc.classList.contains("aberto")) mudar(false); });
+  }
+
+  /* ── Menu: destaca a seção que está na tela ───────────────────────────── */
+  const linksMenu = [...document.querySelectorAll(".menu a[data-sec]")];
+  if (linksMenu.length) {
+    const secoes = linksMenu.map((l) => document.getElementById(l.dataset.sec)).filter(Boolean);
+    const marcar = () => {
+      const ref = innerHeight * 0.4;
+      let atual = secoes[0];
+      for (const sec of secoes) if (sec.getBoundingClientRect().top <= ref) atual = sec;
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) atual = secoes[secoes.length - 1];
+      linksMenu.forEach((l) => l.classList.toggle("atual", l.dataset.sec === atual.id));
+    };
+    addEventListener("scroll", () => requestAnimationFrame(marcar), { passive: true });
+    marcar();
+  }
+
   /* ── Topo, revelar e ano ──────────────────────────────────────────────── */
   const topo = document.querySelector(".topo");
   const whats = document.querySelector(".whats");
@@ -122,7 +155,7 @@
     formNaTela = cobertos.size > 0; aoRolar();
   });
   if (formEl) vigia.observe(formEl);
-  const listaDrinks = document.querySelector(".drinks-lista ul");
+  const listaDrinks = document.querySelector(".bar-lista ul");
   if (listaDrinks && celular) vigia.observe(listaDrinks);
   addEventListener("scroll", aoRolar, { passive: true });
   aoRolar();
@@ -134,13 +167,15 @@
   document.querySelectorAll("[data-ano]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
   /* ── Menu de drinks: mostra a taça do item apontado ───────────────────── */
-  const drinks = document.querySelector(".drinks");
+  const drinks = document.querySelector(".bar");
   if (drinks) {
     const botoes = [...drinks.querySelectorAll("[data-drink]")];
     const tacas = [...drinks.querySelectorAll(".arte-drink")];
-    const titulo = drinks.querySelector(".drinks-legenda h3");
-    const texto = drinks.querySelector(".drinks-legenda p");
+    const titulo = drinks.querySelector(".bar-legenda h3");
+    const texto = drinks.querySelector(".bar-legenda p");
     const pedir = drinks.querySelector(".pedir");
+    const palco = drinks.querySelector(".bar-palco");
+    const trilho = drinks.querySelector(".bar-lista ul");
     const numero = String((S.whatsapp && S.whatsapp.numero) || "").replace(/\D/g, "");
     const pedido = (nome) => `https://wa.me/${numero}?text=${encodeURIComponent(`Olá! Vi no site da Temperus e quero o drink ${nome}.`)}`;
     // "mostrar" troca a taça (passando o mouse é só uma espiada); "escolher" fixa o drink do pedido
@@ -149,12 +184,15 @@
       tacas.forEach((t, n) => t.classList.toggle("ativo", n === i));
       titulo.textContent = botoes[i].dataset.nome;
       texto.textContent = botoes[i].dataset.desc;
+      palco.style.setProperty("--cor", botoes[i].dataset.cor || "#d1231c");
       if (pedir && numero) pedir.href = pedido(botoes[i].dataset.nome);
     };
     const escolher = (i) => {
       escolhido = i;
       botoes.forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
       mostrar(i);
+      // no celular a lista é um trilho horizontal: centraliza o item escolhido
+      if (trilho.scrollWidth > trilho.clientWidth) trilho.scrollTo({ left: botoes[i].offsetLeft - (trilho.clientWidth - botoes[i].offsetWidth) / 2, behavior: "smooth" });
     };
     escolher(0);
     botoes.forEach((b, i) => {
@@ -162,9 +200,43 @@
       b.addEventListener("focus", () => mostrar(i));
       b.addEventListener("click", () => escolher(i));
     });
-    const lista = drinks.querySelector(".drinks-lista ul");
+    const lista = drinks.querySelector(".bar-lista ul");
     lista.addEventListener("pointerleave", () => mostrar(escolhido));
     lista.addEventListener("focusout", (e) => { if (!lista.contains(e.relatedTarget)) mostrar(escolhido); });
+  }
+
+  /* ── Cardápio: cada opção abre e mostra seus pratos, e a foto acompanha ── */
+  const abasBox = document.getElementById("abas-cardapio");
+  if (abasBox) {
+    const abas = [...abasBox.querySelectorAll(".aba")];
+    const fotos = [...document.querySelectorAll("#cardapio .pilha img")];
+    const selo = document.getElementById("cardapio-selo");
+    const nomes = { almoco: "Buffet", jantar: "À la carte", pizzas: "Pizza de calabresa", beber: "Temperus Hot", casa: "Temperus" };
+    const abrir = (aba, rolar) => {
+      const id = aba.dataset.aba;
+      abas.forEach((a) => {
+        const on = a === aba;
+        a.classList.toggle("aberta", on);
+        a.querySelector(".aba-botao").setAttribute("aria-expanded", on ? "true" : "false");
+      });
+      fotos.forEach((f) => f.classList.toggle("on", f.dataset.aba === id));
+      if (selo) {
+        selo.classList.add("troca");
+        setTimeout(() => { selo.textContent = nomes[id] || ""; selo.classList.remove("troca"); }, 220);
+      }
+      if (rolar && matchMedia("(max-width: 860px)").matches) {
+        setTimeout(() => {
+          const r = aba.getBoundingClientRect();
+          if (r.top < 90 || r.bottom > innerHeight - 20) window.scrollBy({ top: r.top - 100, behavior: reduzir ? "auto" : "smooth" });
+        }, 380);
+      }
+    };
+    abas.forEach((aba) => {
+      aba.querySelector(".aba-botao").addEventListener("click", () => {
+        if (aba.classList.contains("aberta")) return;
+        abrir(aba, true);
+      });
+    });
   }
 
   /* ── Reservas: com o vídeo local, play toca aqui e o vídeo leva à publicação ── */
@@ -220,6 +292,7 @@
       whats.classList.remove("whats--fone");
       whats.setAttribute("aria-label", "Conversar no WhatsApp");
     }
+    document.querySelectorAll("[data-zap]").forEach((el) => abrir(el, link(S.whatsapp.mensagem)));
     document.querySelectorAll('[data-acao="reservar"]').forEach((el) => { abrir(el, link(S.whatsapp.mensagem)); el.textContent = "Reservar pelo WhatsApp"; });
     document.querySelectorAll('[data-acao="evento"]').forEach((el) => { abrir(el, link(S.whatsapp.mensagemEvento)); el.textContent = "Pedir orçamento"; });
   }
